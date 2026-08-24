@@ -1,36 +1,33 @@
 :root {
+  --font-title: 'Cinzel', 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Color Palette - Deep Royal Purple, Ivory, Lavender & Gold */
-  --purple-royal: #2e1065;
-  --purple-dark: #1e1b4b;
-  --purple-plum: #4c1d95;
-  --purple-primary: #6b21a8;
-  --purple-medium: #7e22ce;
-  --purple-lavender: #e9d5ff;
-  --purple-light: #f3e8ff;
-  --purple-mist: #faf5ff;
+  /* Reference UI Color Palette - Dark Forest Green, Royal Gold, Parchment & Maroon */
+  --bg-dark-forest: #07160c;
+  --bg-hedge-dark: #0a1f12;
+  --bg-card-parchment: #f9f5ea;
+  --bg-card-emerald: #143622;
+  --bg-card-maroon: #4a131b;
 
-  --bg-ivory: #fdfbf7;
-  --bg-card: #ffffff;
+  --gold-primary: #e6be68;
+  --gold-bright: #f5d485;
+  --gold-dark: #b5892c;
+  --gold-gradient: linear-gradient(180deg, #fce9b2 0%, #e6be68 45%, #b5892c 100%);
+  --gold-border: rgba(230, 190, 104, 0.35);
 
-  --gold-primary: #d97706;
-  --gold-bright: #f59e0b;
-  --gold-accent: #fbbf24;
-  --gold-light: #fffbeb;
-  --gold-border: rgba(217, 119, 6, 0.25);
+  --red-suit: #c22938;
+  --gold-suit: #e6be68;
+  --dark-suit: #1a2a1e;
 
-  --red-queen: #dc2626;
+  --text-dark: #121c15;
+  --text-parchment: #f9f5ea;
+  --text-muted: #94a3af;
+  --text-light: #ffffff;
 
-  --text-dark: #1e1b4b;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --text-light: #f8fafc;
-
-  --shadow-card: 0 10px 30px -5px rgba(30, 27, 75, 0.08), 0 4px 12px -2px rgba(107, 33, 168, 0.04);
-  --shadow-hover: 0 20px 40px -10px rgba(76, 29, 149, 0.2), 0 0 24px rgba(245, 158, 11, 0.2);
-  --shadow-btn: 0 8px 20px -4px rgba(107, 33, 168, 0.4);
+  --shadow-card: 0 16px 36px -8px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 24px 48px -10px rgba(0, 0, 0, 0.85), 0 0 30px rgba(230, 190, 104, 0.3);
+  --shadow-btn: 0 8px 24px -4px rgba(230, 190, 104, 0.4);
 
   --radius-sm: 8px;
   --radius-md: 16px;
@@ -52,220 +49,203 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-ivory);
-  color: var(--text-dark);
+  background-color: var(--bg-dark-forest);
+  color: var(--text-parchment);
   line-height: 1.65;
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-/* Card Suit Accent Colors */
+/* Suit Color Classes */
 .suit-red {
-  color: var(--red-queen) !important;
+  color: var(--red-suit) !important;
+}
+
+.suit-gold {
+  color: var(--gold-suit) !important;
 }
 
 .suit-dark {
-  color: var(--purple-royal) !important;
+  color: #1a2c1f !important;
 }
 
 /* Container */
 .container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
-/* Navbar */
+/* ==================================================
+   HEADER NAVBAR
+   ================================================== */
 .navbar {
-  background: var(--purple-royal);
-  padding: 1rem 0;
+  background: rgba(7, 22, 12, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--gold-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(233, 213, 255, 0.15);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-brand-title {
+  font-family: var(--font-title);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-bright);
 }
 
 .brand-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  padding: 0.45rem 1.25rem;
+  gap: 0.5rem;
+  background: rgba(230, 190, 104, 0.1);
+  padding: 0.35rem 1rem;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(251, 191, 36, 0.3);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--gold-border);
 }
 
 .badge-text {
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--purple-lavender);
+  font-family: var(--font-title);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-primary);
 }
 
 .badge-suit {
-  font-size: 0.9375rem;
-  color: var(--gold-accent);
+  font-size: 0.875rem;
+  color: var(--gold-primary);
 }
 
 /* ==================================================
-   HERO SECTION - Storybook / Rabbit Hole Portal
+   HERO SECTION - Dark Hedge & Fairytale Sky Portal
    ================================================== */
 .hero-section {
-  background: radial-gradient(circle at 50% 30%, #4c1d95 0%, #2e1065 65%, #1e1b4b 100%);
-  color: var(--text-light);
-  padding: 3.5rem 0 5.5rem 0;
-  text-align: center;
   position: relative;
+  background-color: var(--bg-dark-forest);
+  padding: 4rem 0 5rem 0;
+  text-align: center;
   overflow: hidden;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Portal Glow Effect */
-.hero-portal-glow {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(126, 34, 206, 0.25) 45%, transparent 70%);
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
-  animation: portalPulse 6s ease-in-out infinite alternate;
-}
-
-@keyframes portalPulse {
-  0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.6; }
-  100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
-}
-
-/* GPU-Accelerated Floating Animations for Hero Elements */
-.hero-floating-elements {
+/* Hedge Background Layer */
+.hero-hedge-bg {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
+  background-image: radial-gradient(circle at 50% 40%, rgba(7, 22, 12, 0.45) 0%, rgba(7, 22, 12, 0.95) 85%), url('/hedge_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.88;
+  z-index: 1;
+}
+
+/* Circular Sky Portal Arch Backdrop */
+.hero-sky-portal {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sky-portal-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, rgba(230, 245, 240, 0.85) 0%, rgba(180, 215, 205, 0.6) 40%, rgba(10, 31, 18, 0.9) 75%), url('/sky_portal.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.65;
+  box-shadow: inset 0 0 50px rgba(7, 22, 12, 0.9), 0 0 40px rgba(230, 190, 104, 0.3);
+}
+
+.portal-rose-wreath {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px dashed rgba(230, 190, 104, 0.45);
+  animation: rotateWreath 40s linear infinite;
+}
+
+@keyframes rotateWreath {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Floating Magical Items */
+.hero-floating-elements {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   pointer-events: none;
 }
 
 .float-item {
   position: absolute;
-  pointer-events: none;
-  font-size: 1.25rem;
-  color: var(--purple-lavender);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-/* Float 1: Spades ♠ - Vertical float & sway */
-.float-1 {
-  top: 15%;
-  left: 8%;
-  opacity: 0.3;
-  animation: heroFloat1 8s ease-in-out infinite alternate;
-}
-@keyframes heroFloat1 {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.25; }
-  50% { transform: translate3d(8px, -18px, 0) rotate(6deg); opacity: 0.45; }
-  100% { transform: translate3d(-6px, -32px, 0) rotate(-4deg); opacity: 0.3; }
-}
-
-/* Float 2: Hearts ♥ (Red) - Diagonal drift & soft pulse */
-.float-2 {
-  top: 22%;
-  right: 10%;
-  font-size: 1.5rem;
-  opacity: 0.35;
-  animation: heroFloat2 10s ease-in-out infinite alternate;
-  animation-delay: 1.2s;
-}
-@keyframes heroFloat2 {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.3; }
-  50% { transform: translate3d(-12px, -24px, 0) rotate(-8deg); opacity: 0.55; }
-  100% { transform: translate3d(6px, -40px, 0) rotate(5deg); opacity: 0.35; }
-}
-
-/* Float 3: Clubs ♣ - Slow rotation & rise */
-.float-3 {
-  bottom: 35%;
-  left: 12%;
-  opacity: 0.28;
-  animation: heroFloat3 12s ease-in-out infinite alternate;
-  animation-delay: 0.5s;
-}
-@keyframes heroFloat3 {
-  0% { transform: translate3d(0, 0, 0) rotate(-5deg); opacity: 0.25; }
-  50% { transform: translate3d(10px, -20px, 0) rotate(7deg); opacity: 0.45; }
-  100% { transform: translate3d(-8px, -36px, 0) rotate(-6deg); opacity: 0.28; }
-}
-
-/* Float 4: Diamonds ♦ (Red) - Horizontal sway & drift */
-.float-4 {
-  bottom: 26%;
-  right: 14%;
-  font-size: 1.4rem;
-  opacity: 0.32;
-  animation: heroFloat4 9s ease-in-out infinite alternate;
-  animation-delay: 2s;
-}
-@keyframes heroFloat4 {
-  0% { transform: translate3d(0, 0, 0) rotate(4deg); opacity: 0.3; }
-  50% { transform: translate3d(-14px, -16px, 0) rotate(-6deg); opacity: 0.5; }
-  100% { transform: translate3d(10px, -34px, 0) rotate(8deg); opacity: 0.32; }
-}
-
-/* Float 5: Crown 👑 - Majestic slow bobbing & tilt */
-.float-5 {
-  top: 14%;
-  right: 26%;
   font-size: 1.35rem;
-  opacity: 0.45;
-  animation: heroFloat5 11s ease-in-out infinite alternate;
-  animation-delay: 3s;
-}
-@keyframes heroFloat5 {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.35; }
-  50% { transform: translate3d(6px, -22px, 0) rotate(9deg); opacity: 0.6; }
-  100% { transform: translate3d(-10px, -38px, 0) rotate(-5deg); opacity: 0.4; }
+  color: var(--gold-bright);
+  opacity: 0.5;
+  will-change: transform;
 }
 
-/* Float 6: Sparkles ✨ - Sparkle pulse & float */
-.float-6 {
-  bottom: 40%;
-  left: 24%;
-  font-size: 1.3rem;
-  opacity: 0.4;
-  animation: heroFloat6 7.5s ease-in-out infinite alternate;
-  animation-delay: 0.8s;
-}
-@keyframes heroFloat6 {
-  0% { transform: translate3d(0, 0, 0) scale(0.9) rotate(0deg); opacity: 0.3; }
-  50% { transform: translate3d(-8px, -18px, 0) scale(1.2) rotate(12deg); opacity: 0.65; }
-  100% { transform: translate3d(12px, -32px, 0) scale(0.95) rotate(-8deg); opacity: 0.35; }
+.float-1 { top: 18%; left: 10%; animation: floatSway 8s ease-in-out infinite alternate; }
+.float-2 { top: 24%; right: 12%; animation: floatSway 10s ease-in-out infinite alternate 1s; }
+.float-3 { bottom: 28%; left: 14%; animation: floatSway 9s ease-in-out infinite alternate 0.5s; }
+.float-4 { bottom: 22%; right: 15%; animation: floatSway 11s ease-in-out infinite alternate 2s; }
+.float-5 { top: 15%; right: 28%; animation: floatSway 7s ease-in-out infinite alternate 1.5s; }
+.float-6 { bottom: 35%; left: 26%; animation: floatSway 9.5s ease-in-out infinite alternate 0.8s; }
+.float-7 { top: 40%; right: 8%; animation: floatSway 12s ease-in-out infinite alternate 1.2s; }
+
+@keyframes floatSway {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-25px) rotate(10deg); }
 }
 
-/* Float 7: Clock 🕰️ - Pendulum drift */
-.float-7 {
-  top: 45%;
-  right: 6%;
-  font-size: 1.25rem;
-  opacity: 0.35;
-  animation: heroFloat7 13s ease-in-out infinite alternate;
-  animation-delay: 1.8s;
-}
-@keyframes heroFloat7 {
-  0% { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: 0.25; }
-  50% { transform: translate3d(-12px, -26px, 0) rotate(10deg); opacity: 0.55; }
-  100% { transform: translate3d(8px, -42px, 0) rotate(-6deg); opacity: 0.3; }
+.hero-portal-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(230, 190, 104, 0.25) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 3;
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -275,263 +255,217 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--gold-accent);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  color: var(--gold-bright);
+  font-family: var(--font-title);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   margin-bottom: 1.25rem;
 }
 
 .eyebrow-line {
-  width: 24px;
+  width: 28px;
   height: 1px;
-  background: var(--gold-accent);
-  opacity: 0.6;
+  background: var(--gold-primary);
+  opacity: 0.7;
 }
 
 .hero-title {
-  font-family: var(--font-heading);
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-family: var(--font-title);
+  font-size: 3rem;
+  font-weight: 800;
   line-height: 1.15;
   margin-bottom: 1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.04em;
   color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
 }
 
 .hero-highlight {
-  background: linear-gradient(135deg, #ffffff 0%, var(--purple-lavender) 50%, var(--gold-accent) 100%);
+  background: var(--gold-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
 }
 
 .hero-tagline {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-style: italic;
   color: var(--gold-bright);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
   font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .hero-subtext {
-  font-size: 1rem;
-  color: var(--purple-lavender);
+  font-size: 1.05rem;
+  color: rgba(249, 245, 234, 0.88);
   margin-bottom: 2.25rem;
   font-weight: 500;
-  max-width: 520px;
+  max-width: 540px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .btn-wonderland-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
-  color: #1e1b4b;
-  font-family: var(--font-body);
+  background: var(--gold-gradient);
+  color: #0d1e13;
+  font-family: var(--font-title);
   font-weight: 800;
-  font-size: 0.9375rem;
-  letter-spacing: 0.06em;
-  padding: 1rem 2.25rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.16em;
+  padding: 0.95rem 2.5rem;
   border-radius: var(--radius-full);
   text-decoration: none;
-  border: 1px solid #fef08a;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #fff3c4;
+  box-shadow: var(--shadow-btn);
+  transition: all 0.3s ease;
   min-height: 52px;
 }
 
-.btn-wonderland-cta:hover, .btn-wonderland-cta:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.5);
-  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-bright) 100%);
-}
-
-.btn-wonderland-cta:active {
-  transform: translateY(-1px);
-}
-
-/* Wave Transition Divider */
-.hero-wave-transition {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-}
-
-.hero-wave-transition svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 1.3px);
-  height: 48px;
+.btn-wonderland-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+  background: linear-gradient(180deg, #ffffff 0%, #f5d485 50%, #e6be68 100%);
 }
 
 /* ==================================================
-   CONTENT CONTAINER & ANIMATED WONDERLAND ATMOSPHERE
+   BACKGROUND SECTIONS WRAPPER & ATMOSPHERE
    ================================================== */
 .content-atmosphere-container {
   position: relative;
-  overflow: hidden;
-  background-color: var(--bg-ivory);
+  background-color: var(--bg-dark-forest);
+  padding-bottom: 4rem;
 }
 
 .wonderland-bg-atmosphere {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   pointer-events: none;
   z-index: 1;
 }
 
-/* Soft Radial Glow Circles */
 .bg-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
+  filter: blur(80px);
   pointer-events: none;
 }
 
 .bg-glow-1 {
   top: 10%;
-  left: -8%;
-  width: 460px;
-  height: 460px;
-  background: radial-gradient(circle, rgba(233, 213, 255, 0.5) 0%, rgba(253, 251, 247, 0) 70%);
-  animation: glowPulse 12s ease-in-out infinite alternate;
+  left: -5%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(230, 190, 104, 0.12) 0%, transparent 70%);
 }
 
 .bg-glow-2 {
   top: 50%;
-  right: -8%;
+  right: -5%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(253, 251, 247, 0) 70%);
-  animation: glowPulse 16s ease-in-out infinite alternate;
-  animation-delay: 2.5s;
+  background: radial-gradient(circle, rgba(20, 54, 34, 0.4) 0%, transparent 70%);
 }
 
 .bg-glow-3 {
-  bottom: 5%;
-  left: 15%;
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(216, 180, 254, 0.35) 0%, rgba(253, 251, 247, 0) 70%);
-  animation: glowPulse 14s ease-in-out infinite alternate;
-  animation-delay: 5s;
+  bottom: 10%;
+  left: 20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(74, 19, 27, 0.3) 0%, transparent 70%);
 }
 
-@keyframes glowPulse {
-  0% { transform: scale(0.9) translateY(0); opacity: 0.6; }
-  100% { transform: scale(1.15) translateY(-30px); opacity: 0.9; }
-}
-
-/* Floating Suits, Sparkles & Card Outlines in Background */
 .bg-float {
   position: absolute;
   pointer-events: none;
-  opacity: 0.18;
-  color: var(--purple-royal);
-  animation: floatDrift 20s ease-in-out infinite alternate;
+  opacity: 0.15;
+  color: var(--gold-bright);
 }
 
-.bg-symbol-1 { top: 12%; left: 7%; animation-duration: 22s; font-size: 1.6rem; }
-.bg-symbol-2 { top: 38%; right: 8%; animation-duration: 25s; animation-delay: 3s; font-size: 1.8rem; }
-.bg-symbol-3 { top: 68%; left: 9%; animation-duration: 21s; animation-delay: 1.5s; font-size: 1.6rem; }
-.bg-symbol-4 { top: 88%; right: 10%; animation-duration: 27s; animation-delay: 5s; font-size: 1.7rem; }
-
-.bg-sparkle-1 { top: 20%; right: 18%; font-size: 1.1rem; color: var(--gold-primary); opacity: 0.35; animation: sparkleFade 7s ease-in-out infinite alternate; }
-.bg-sparkle-2 { top: 52%; left: 14%; font-size: 1.2rem; color: var(--gold-bright); opacity: 0.35; animation: sparkleFade 9s ease-in-out infinite alternate; animation-delay: 2.5s; }
-.bg-sparkle-3 { top: 82%; right: 22%; font-size: 1.3rem; color: var(--purple-medium); opacity: 0.28; animation: sparkleFade 8s ease-in-out infinite alternate; animation-delay: 4.5s; }
-
-.bg-card-outline { top: 44%; left: 3%; font-size: 2.5rem; opacity: 0.12; animation-duration: 28s; }
-
-@keyframes floatDrift {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-35px) rotate(12deg); }
-  100% { transform: translateY(-60px) rotate(-10deg); }
-}
-
-@keyframes sparkleFade {
-  0% { opacity: 0.12; transform: scale(0.85); }
-  50% { opacity: 0.45; transform: scale(1.25); }
-  100% { opacity: 0.18; transform: scale(0.9); }
-}
+.bg-symbol-1 { top: 15%; left: 6%; font-size: 1.8rem; }
+.bg-symbol-2 { top: 40%; right: 8%; font-size: 2rem; }
+.bg-symbol-3 { top: 70%; left: 8%; font-size: 1.8rem; }
+.bg-symbol-4 { top: 88%; right: 10%; font-size: 1.9rem; }
+.bg-sparkle-1 { top: 22%; right: 16%; font-size: 1.2rem; color: var(--gold-bright); opacity: 0.3; }
+.bg-sparkle-2 { top: 55%; left: 12%; font-size: 1.3rem; color: var(--gold-bright); opacity: 0.3; }
+.bg-sparkle-3 { top: 80%; right: 20%; font-size: 1.4rem; color: var(--gold-bright); opacity: 0.25; }
+.bg-card-outline { top: 48%; left: 4%; font-size: 2.8rem; opacity: 0.1; }
 
 /* ==================================================
-   SECTION 2 — ABOUT WIE (Storybook Card)
+   SECTION 2 — ABOUT WIE (Storybook Page Card)
    ================================================== */
 .about-section {
-  padding: 3.5rem 0 2.5rem 0;
+  padding: 4rem 0 3rem 0;
   position: relative;
   z-index: 2;
 }
 
 .storybook-card {
-  background: var(--bg-card);
+  background: rgba(14, 36, 22, 0.85);
+  backdrop-filter: blur(12px);
   border-radius: var(--radius-lg);
-  padding: 2.75rem 2rem;
+  padding: 3rem 2.25rem;
   border: 1px solid var(--gold-border);
   box-shadow: var(--shadow-card);
   text-align: center;
   position: relative;
-  max-width: 740px;
+  max-width: 760px;
   margin: 0 auto;
-  background-image: 
-    radial-gradient(circle at top left, rgba(245, 158, 11, 0.05) 0%, transparent 35%),
-    radial-gradient(circle at bottom right, rgba(126, 34, 206, 0.04) 0%, transparent 35%);
+  color: var(--text-parchment);
 }
 
-/* Storybook Playing Card Corner Suits */
 .storybook-corner {
   position: absolute;
-  font-size: 1rem;
-  opacity: 0.35;
-  color: var(--purple-royal);
+  font-size: 1.1rem;
+  opacity: 0.45;
+  color: var(--gold-bright);
   font-weight: 700;
 }
 
-.corner-tl { top: 1rem; left: 1.25rem; }
-.corner-tr { top: 1rem; right: 1.25rem; }
-.corner-bl { bottom: 1rem; left: 1.25rem; }
-.corner-br { bottom: 1rem; right: 1.25rem; }
+.corner-tl { top: 1.25rem; left: 1.5rem; }
+.corner-tr { top: 1.25rem; right: 1.5rem; }
+.corner-bl { bottom: 1.25rem; left: 1.5rem; }
+.corner-br { bottom: 1.25rem; right: 1.5rem; }
 
 .storybook-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--gold-light);
-  color: var(--gold-primary);
-  padding: 0.35rem 1rem;
+  background: rgba(230, 190, 104, 0.12);
+  color: var(--gold-bright);
+  padding: 0.35rem 1.1rem;
   border-radius: var(--radius-full);
+  font-family: var(--font-title);
   font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  margin-bottom: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--gold-border);
+  margin-bottom: 1.5rem;
 }
 
 .storybook-crown {
-  color: var(--gold-primary);
+  color: var(--gold-bright);
 }
 
 .storybook-heading {
-  font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--purple-royal);
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
   margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
 }
 
 .storybook-text {
-  font-size: 1.03125rem;
-  color: var(--text-body);
-  line-height: 1.75;
+  font-size: 1.05rem;
+  color: rgba(249, 245, 234, 0.9);
+  line-height: 1.8;
   margin-bottom: 1.75rem;
 }
 
@@ -539,16 +473,16 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   font-family: var(--font-heading);
   font-style: italic;
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: var(--purple-primary);
-  background: var(--purple-light);
-  padding: 0.5rem 1.25rem;
+  color: var(--gold-bright);
+  background: rgba(230, 190, 104, 0.08);
+  padding: 0.6rem 1.5rem;
   border-radius: var(--radius-full);
-  border: 1px dashed var(--purple-lavender);
+  border: 1px dashed var(--gold-border);
 }
 
 .quote-sparkle {
@@ -556,102 +490,241 @@ body {
 }
 
 /* ==================================================
-   SECTION 3 — GAME SELECTION (Three Doors Into Wonderland)
+   SECTION 3 — GAME SELECTION (Playing Cards Fan)
    ================================================== */
 .games-section {
-  padding: 2.5rem 0 5rem 0;
+  padding: 3rem 0 5rem 0;
   position: relative;
   z-index: 2;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 2rem;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 3.5rem;
 }
 
 .header-suit-bar {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
-  font-size: 1.125rem;
-  color: var(--purple-royal);
+  gap: 0.85rem;
+  font-size: 1.2rem;
+  color: var(--gold-primary);
   margin-bottom: 0.75rem;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .section-title {
-  font-family: var(--font-heading);
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--purple-royal);
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #ffffff;
   margin-bottom: 0.5rem;
+  letter-spacing: 0.03em;
 }
 
 .section-subtitle {
   font-size: 1.0625rem;
-  color: var(--text-muted);
+  color: rgba(249, 245, 234, 0.8);
   font-weight: 500;
 }
 
-.doors-grid {
+/* FANNED PLAYING CARDS GRID */
+.playing-cards-fan {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 3.5rem;
 }
 
-/* DOOR / GAME CARD DESIGN */
-.door-card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  padding: 2rem 1.75rem;
-  border: 1.5px solid var(--purple-lavender);
+/* Individual Physical Playing Card */
+.playing-card {
+  border-radius: 20px;
+  padding: 2.25rem 1.6rem 2rem 1.6rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   overflow: hidden;
+  border: 2px solid rgba(230, 190, 104, 0.35);
+  min-height: 440px;
 }
 
-.door-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--purple-primary), var(--gold-bright), var(--purple-royal));
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
+/* Card 1: Ivory Parchment Ace */
+.card-parchment {
+  background: linear-gradient(165deg, #fbf7ec 0%, #f4edd9 100%);
+  color: #1a261d;
+  transform: rotate(-3deg) translateY(8px);
 }
 
-.door-card:hover {
-  transform: translateY(-6px);
+.card-parchment .door-title {
+  color: #162a1c;
+  font-family: var(--font-heading);
+}
+
+.card-parchment .door-description {
+  color: #38483b;
+}
+
+.card-parchment .door-number {
+  background: rgba(26, 42, 29, 0.08);
+  color: #1a2a1e;
+  border: 1px solid rgba(26, 42, 29, 0.15);
+}
+
+.card-parchment .door-tag {
+  background: rgba(194, 41, 56, 0.1);
+  color: var(--red-suit);
+}
+
+.card-parchment .door-visual-frame {
+  background: rgba(26, 42, 29, 0.05);
+  border: 1px solid rgba(26, 42, 29, 0.12);
+}
+
+.card-parchment .btn-door-enter {
+  background: linear-gradient(180deg, #1f3a28 0%, #122418 100%);
+  color: #fbf7ec;
+  border: 1px solid rgba(230, 190, 104, 0.4);
+}
+
+/* Card 2: Emerald Green King (Center Hero Card) */
+.card-emerald {
+  background: linear-gradient(165deg, #173f2a 0%, #0d2719 100%);
+  color: #fbf7ec;
+  transform: rotate(0deg) translateY(-12px);
+  z-index: 5;
+  border-color: var(--gold-primary);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(230, 190, 104, 0.25);
+}
+
+.card-emerald .door-title {
+  color: var(--gold-bright);
+  font-family: var(--font-title);
+}
+
+.card-emerald .door-description {
+  color: rgba(249, 245, 234, 0.88);
+}
+
+.card-emerald .door-number {
+  background: rgba(230, 190, 104, 0.15);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-border);
+}
+
+.card-emerald .door-tag {
+  background: rgba(230, 190, 104, 0.15);
+  color: var(--gold-bright);
+}
+
+.card-emerald .door-visual-frame {
+  background: rgba(230, 190, 104, 0.08);
+  border: 1px solid var(--gold-border);
+}
+
+.card-emerald .btn-door-enter {
+  background: var(--gold-gradient);
+  color: #0b1a10;
+  font-weight: 800;
+  border: 1px solid #fff3c4;
+}
+
+/* Card 3: Maroon Queen */
+.card-maroon {
+  background: linear-gradient(165deg, #4d151d 0%, #320a10 100%);
+  color: #fbf7ec;
+  transform: rotate(3deg) translateY(8px);
+}
+
+.card-maroon .door-title {
+  color: #ffffff;
+  font-family: var(--font-heading);
+}
+
+.card-maroon .door-description {
+  color: rgba(249, 245, 234, 0.88);
+}
+
+.card-maroon .door-number {
+  background: rgba(230, 190, 104, 0.15);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-border);
+}
+
+.card-maroon .door-tag {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.card-maroon .door-visual-frame {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(230, 190, 104, 0.25);
+}
+
+.card-maroon .btn-door-enter {
+  background: linear-gradient(180deg, #701d2a 0%, #450e17 100%);
+  color: #ffffff;
+  border: 1px solid var(--gold-border);
+}
+
+/* Card Hover Animations */
+.playing-card:hover {
+  transform: translateY(-16px) scale(1.03) rotate(0deg) !important;
+  z-index: 10 !important;
   box-shadow: var(--shadow-hover);
-  border-color: var(--gold-bright);
 }
 
-.door-card:hover::before {
-  opacity: 1;
+/* Playing Card Corner Indices (A ♥, K ♠, Q ♦) */
+.playing-card-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  pointer-events: none;
+  font-family: var(--font-title);
+  font-weight: 900;
 }
 
+.corner-top-left {
+  top: 1rem;
+  left: 1rem;
+}
+
+.corner-bottom-right {
+  bottom: 1rem;
+  right: 1rem;
+  transform: rotate(180deg);
+}
+
+.card-rank {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.card-suit-icon {
+  font-size: 1.15rem;
+  margin-top: 2px;
+}
+
+/* Card Header & Frame Layout */
 .door-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-left: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .door-number {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
   font-weight: 800;
-  color: var(--gold-primary);
-  background: var(--gold-light);
-  padding: 0.2rem 0.75rem;
+  padding: 0.2rem 0.65rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(217, 119, 6, 0.2);
 }
 
 .door-tag {
@@ -659,56 +732,46 @@ body {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--purple-royal);
-  background: var(--purple-light);
-  padding: 0.3rem 0.8rem;
+  padding: 0.3rem 0.75rem;
   border-radius: var(--radius-full);
 }
 
-/* Door Visual Frame Emblem */
 .door-visual-frame {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, var(--purple-mist) 0%, var(--purple-light) 100%);
   border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--purple-lavender);
-  margin-bottom: 1.5rem;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .door-icon-circle {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--purple-royal);
-  box-shadow: 0 4px 12px rgba(107, 33, 168, 0.12);
-  border: 1px solid var(--gold-border);
+  color: #0b1a10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .door-suit {
-  font-size: 1.75rem;
-  opacity: 0.7;
+  font-size: 1.6rem;
 }
 
 .door-title {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  color: var(--purple-royal);
   margin-bottom: 0.75rem;
   line-height: 1.25;
 }
 
 .door-description {
   font-size: 0.95rem;
-  color: var(--text-body);
   line-height: 1.6;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   flex-grow: 1;
 }
 
@@ -717,40 +780,90 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--purple-royal) 0%, var(--purple-plum) 100%);
-  color: #ffffff;
-  font-family: var(--font-body);
+  font-family: var(--font-title);
   font-weight: 800;
-  font-size: 0.9375rem;
-  letter-spacing: 0.08em;
-  padding: 0.9rem 1.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  padding: 0.85rem 1.25rem;
   border-radius: var(--radius-md);
   text-decoration: none;
-  border: 1px solid rgba(251, 191, 36, 0.25);
-  box-shadow: var(--shadow-btn);
   transition: all 0.25s ease;
-  min-height: 48px;
+  min-height: 46px;
+  margin-bottom: 1rem;
 }
 
-.btn-door-enter:hover, .btn-door-enter:focus-visible {
-  background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-royal) 100%);
-  box-shadow: 0 10px 22px rgba(107, 33, 168, 0.45);
-  border-color: var(--gold-bright);
+.btn-door-enter:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
 }
 
-.btn-door-enter:active {
-  transform: translateY(0);
+/* ==================================================
+   STATUS BAR & GOLDEN PILL CTA (MATCHING REFERENCE UI)
+   ================================================== */
+.card-drawn-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.card-drawn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-title);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+.drawn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-bright);
+}
+
+.btn-drawn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-gradient);
+  color: #0b1a10;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 0.9375rem;
+  letter-spacing: 0.16em;
+  padding: 1.1rem 3.2rem;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  border: 1px solid #fff3c4;
+  box-shadow: 0 10px 30px rgba(230, 190, 104, 0.4), 0 0 20px rgba(230, 190, 104, 0.2);
+  transition: all 0.3s ease;
+  min-height: 56px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.btn-drawn-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 40px rgba(230, 190, 104, 0.6);
+  background: linear-gradient(180deg, #ffffff 0%, #f5d485 45%, #e6be68 100%);
 }
 
 /* ==================================================
    FOOTER SECTION
    ================================================== */
 .footer {
-  background: var(--purple-dark);
-  color: var(--text-light);
+  background: #040d07;
+  color: var(--text-parchment);
   padding: 3rem 1.25rem 2.5rem 1.25rem;
   text-align: center;
-  border-top: 3px solid var(--gold-bright);
+  border-top: 2px solid var(--gold-border);
   position: relative;
   z-index: 2;
 }
@@ -758,72 +871,56 @@ body {
 .footer-suits {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
-  font-size: 1rem;
-  color: var(--gold-accent);
+  gap: 0.85rem;
+  font-size: 1.1rem;
+  color: var(--gold-bright);
   margin-bottom: 1rem;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .footer-brand {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   margin-bottom: 0.5rem;
   color: #ffffff;
 }
 
 .footer-subtext {
   font-size: 0.9375rem;
-  color: var(--purple-lavender);
+  color: rgba(249, 245, 234, 0.75);
   font-weight: 500;
 }
 
 /* ==================================================
-   ACCESSIBILITY - PREFERS REDUCED MOTION
+   ACCESSIBILITY & RESPONSIVE MEDIA QUERIES
    ================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .bg-glow,
-  .bg-float,
-  .float-item,
-  .hero-portal-glow {
+  .portal-rose-wreath,
+  .float-item {
     animation: none !important;
   }
 }
 
-/* ==================================================
-   RESPONSIVE MEDIA QUERIES
-   ================================================== */
-@media (min-width: 640px) {
-  .hero-title {
-    font-size: 3rem;
+@media (max-width: 900px) {
+  .playing-cards-fan {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto 3.5rem auto;
   }
 
-  .hero-tagline {
-    font-size: 1.375rem;
-  }
-
-  .storybook-card {
-    padding: 3rem 2.5rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .doors-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-  }
-
-  .hero-section {
-    padding: 4.5rem 0 6.5rem 0;
+  .playing-card {
+    transform: rotate(0deg) translateY(0) !important;
+    min-height: auto;
   }
 
   .hero-title {
-    font-size: 3.5rem;
+    font-size: 2.2rem;
   }
 
-  .section-title {
-    font-size: 2.5rem;
+  .hero-sky-portal {
+    width: 290px;
+    height: 290px;
   }
 }
