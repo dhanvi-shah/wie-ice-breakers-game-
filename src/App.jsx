@@ -1,37 +1,43 @@
 import React from 'react';
-import { Sparkles, Timer, Crown, ExternalLink, ArrowDown } from 'lucide-react';
+import { ArrowDown, ExternalLink, KeyRound, Clock, Crown, Sparkles } from 'lucide-react';
 
 export default function App() {
   const games = [
     {
       id: 1,
-      numberLabel: "GAME 1",
+      numberLabel: "01",
       tag: "PERSONALITY",
-      name: "Who Are You?",
+      name: "WHO ARE YOU?",
       description: "Answer a few fun, relatable questions and discover your very own Wonderland Engineer identity.",
-      buttonText: "PLAY GAME",
+      buttonText: "ENTER →",
       url: "https://who-are-you-quiz.vercel.app/",
-      icon: Sparkles,
+      icon: KeyRound,
+      suitSymbol: "♠",
+      suitColor: "suit-dark",
     },
     {
       id: 2,
-      numberLabel: "GAME 2",
+      numberLabel: "02",
       tag: "30 SECOND CHALLENGE",
-      name: "Mad Hatter's Race",
+      name: "MAD HATTER'S RACE",
       description: "Tap the WIE logo, dodge the wrong icons, and race against the clock to get the highest score.",
-      buttonText: "PLAY GAME",
+      buttonText: "ENTER →",
       url: "https://maheenmallik0512-ops.github.io/mad-hatters-race/",
-      icon: Timer,
+      icon: Clock,
+      suitSymbol: "♣",
+      suitColor: "suit-dark",
     },
     {
       id: 3,
-      numberLabel: "GAME 3",
+      numberLabel: "03",
       tag: "TECH CHALLENGE",
-      name: "The Queens' Dare",
+      name: "THE QUEENS' DARE",
       description: "Spin the Queen's wheel and take on a fun engineering or technology challenge.",
-      buttonText: "PLAY GAME",
+      buttonText: "ENTER →",
       url: "https://game3-rho-pied.vercel.app/",
       icon: Crown,
+      suitSymbol: "♥",
+      suitColor: "suit-red",
     },
   ];
 
@@ -44,114 +50,168 @@ export default function App() {
   };
 
   return (
-    <div className="page-wrapper">
-      {/* Top Brand Banner */}
+    <div className="wonderland-wrapper">
+      {/* Top Navbar */}
       <header className="navbar">
         <div className="brand-badge">
-          <span className="crown-icon">👑</span> WIE WONDERLAND
+          <span className="badge-suit">♠</span>
+          <span className="badge-text">WIE WONDERLAND</span>
+          <span className="badge-suit suit-red">♥</span>
         </div>
       </header>
 
-      <main>
-        {/* SECTION 1 — HERO */}
+      <main className="main-content">
+        {/* HERO SECTION - Cinematic Storybook Portal */}
         <section className="hero-section">
-          <div className="container">
-            <div className="hero-card-decoration">
-              <span>Women in Engineering</span>
+          {/* Floating Card Suits & Magical Elements Background */}
+          <div className="hero-floating-elements" aria-hidden="true">
+            <span className="float-item float-1">♠</span>
+            <span className="float-item float-2 suit-red">♥</span>
+            <span className="float-item float-3">♣</span>
+            <span className="float-item float-4 suit-red">♦</span>
+            <span className="float-item float-5">👑</span>
+            <span className="float-item float-6">✨</span>
+            <span className="float-item float-7">🕰️</span>
+          </div>
+
+          <div className="hero-portal-glow" aria-hidden="true"></div>
+
+          <div className="container hero-content">
+            <div className="hero-eyebrow">
+              <span className="eyebrow-line"></span>
+              <span>WOMEN IN ENGINEERING</span>
+              <span className="eyebrow-line"></span>
             </div>
-            
+
             <h1 className="hero-title">
-              Welcome to WIE Wonderland <span className="hero-title-crown">👑</span>
+              Welcome to <span className="hero-highlight">WIE Wonderland</span>
             </h1>
 
-            <p className="hero-subtitle">
-              Step into Wonderland, meet your fellow engineers, and take on a few challenges along the way.
-            </p>
+            <p className="hero-tagline">Where curiosity leads the way.</p>
+            <p className="hero-subtext">Three challenges. Three paths. One adventure.</p>
 
             <a 
               href="#games" 
               onClick={handleEnterWonderland} 
-              className="btn-primary"
+              className="btn-wonderland-cta"
               id="enter-wonderland-cta"
             >
-              ENTER WONDERLAND
-              <ArrowDown size={18} />
+              ENTER WONDERLAND ↓
             </a>
           </div>
+
+          {/* Organic Wave / Rabbit Hole Transition Divider */}
+          <div className="hero-wave-transition" aria-hidden="true">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+              <path d="M0,32L60,42.7C120,53,240,75,360,80C480,85,600,75,720,58.7C840,43,960,21,1080,21.3C1200,21,1320,43,1380,53.3L1440,64L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z" fill="#fdfbf7"></path>
+            </svg>
+          </div>
         </section>
 
-        {/* SECTION 2 — ABOUT WIE */}
-        <section className="about-section">
-          <div className="container">
-            <div className="about-card">
-              <h2 className="about-heading">
-                Welcome to WIE
-              </h2>
+        {/* BACKGROUND SECTIONS WRAPPER WITH SUBTLE ANIMATED ATMOSPHERE */}
+        <div className="content-atmosphere-container">
+          {/* Subtle Animated Background Elements */}
+          <div className="wonderland-bg-atmosphere" aria-hidden="true">
+            <div className="bg-glow bg-glow-1"></div>
+            <div className="bg-glow bg-glow-2"></div>
+            <div className="bg-glow bg-glow-3"></div>
 
-              <p className="about-text">
-                Women in Engineering (WIE) is a community built to connect, inspire, and empower students in engineering and technology. Through events, experiences, and shared learning, we create a space where ideas, friendships, and opportunities can grow.
-              </p>
+            <span className="bg-float bg-symbol-1">♠</span>
+            <span className="bg-float bg-symbol-2 suit-red">♥</span>
+            <span className="bg-float bg-symbol-3">♣</span>
+            <span className="bg-float bg-symbol-4 suit-red">♦</span>
+            <span className="bg-float bg-sparkle-1">✦</span>
+            <span className="bg-float bg-sparkle-2">✦</span>
+            <span className="bg-float bg-sparkle-3">✨</span>
+            <span className="bg-float bg-card-outline">🂠</span>
+          </div>
 
-              <div className="about-tagline">
-                Today, Wonderland is yours to explore. ✨
+          {/* SECTION 2 — ABOUT WIE (Storybook Page Card) */}
+          <section className="about-section">
+            <div className="container">
+              <div className="storybook-card">
+                <div className="storybook-corner corner-tl">♠</div>
+                <div className="storybook-corner corner-tr suit-red">♥</div>
+                <div className="storybook-corner corner-bl suit-red">♦</div>
+                <div className="storybook-corner corner-br">♣</div>
+
+                <div className="storybook-badge">
+                  <Crown size={18} className="storybook-crown" />
+                  <span>COMMUNITY PORTAL</span>
+                </div>
+
+                <h2 className="storybook-heading">Who is WIE?</h2>
+
+                <p className="storybook-text">
+                  Women in Engineering (WIE) is a community built to connect, inspire, and empower students in engineering and technology. Through events, experiences, and shared learning, we create a space where ideas, friendships, and opportunities can grow.
+                </p>
+
+                <div className="storybook-quote">
+                  <Sparkles size={16} className="quote-sparkle" />
+                  <span>Today, Wonderland is yours to explore.</span>
+                  <Sparkles size={16} className="quote-sparkle" />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <div className="section-divider" aria-hidden="true"></div>
+          {/* SECTION 3 — GAME SELECTION (Three Doors Into Wonderland) */}
+          <section className="games-section" id="games">
+            <div className="container">
+              <div className="section-header">
+                <div className="header-suit-bar" aria-hidden="true">
+                  <span>♠</span> <span className="suit-red">♥</span> <span>♣</span> <span className="suit-red">♦</span>
+                </div>
+                <h2 className="section-title">Choose Your Adventure</h2>
+                <p className="section-subtitle">
+                  Three challenges await. Which one will you enter?
+                </p>
+              </div>
 
-        {/* SECTION 3 — GAME SELECTION */}
-        <section className="games-section" id="games">
-          <div className="container">
-            <div className="section-header">
-              <h2 className="section-title">Ready to Enter Wonderland?</h2>
-              <p className="section-subtitle">
-                Choose your challenge and see where the adventure takes you.
-              </p>
-            </div>
-
-            <div className="games-grid">
-              {games.map((game) => {
-                const IconComponent = game.icon;
-                return (
-                  <article className="game-card" key={game.id} id={`game-card-${game.id}`}>
-                    <div>
-                      <div className="game-card-top">
-                        <span className="game-number-badge">{game.numberLabel}</span>
-                        <span className="game-tag-badge">{game.tag}</span>
+              <div className="doors-grid">
+                {games.map((game) => {
+                  const IconComponent = game.icon;
+                  return (
+                    <article className="door-card" key={game.id} id={`game-card-${game.id}`}>
+                      <div className="door-card-header">
+                        <span className="door-number">{game.numberLabel}</span>
+                        <span className="door-tag">{game.tag}</span>
                       </div>
 
-                      <div className="game-icon-wrapper">
-                        <IconComponent size={28} />
+                      <div className="door-visual-frame">
+                        <div className="door-icon-circle">
+                          <IconComponent size={28} />
+                        </div>
+                        <span className={`door-suit ${game.suitColor}`}>{game.suitSymbol}</span>
                       </div>
 
-                      <h3 className="game-name">{game.name}</h3>
+                      <h3 className="door-title">{game.name}</h3>
+                      <p className="door-description">{game.description}</p>
 
-                      <p className="game-description">{game.description}</p>
-                    </div>
-
-                    <a
-                      href={game.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-game-play"
-                      id={`play-game-${game.id}`}
-                    >
-                      {game.buttonText}
-                      <ExternalLink size={16} />
-                    </a>
-                  </article>
-                );
-              })}
+                      <a
+                        href={game.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-door-enter"
+                        id={`play-game-${game.id}`}
+                      >
+                        {game.buttonText}
+                      </a>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
-      {/* SECTION 4 — FOOTER */}
+      {/* FOOTER - Minimal Wonderland Finish */}
       <footer className="footer">
         <div className="container">
+          <div className="footer-suits" aria-hidden="true">
+            <span>♠</span> <span className="suit-red">♥</span> <span>👑</span> <span className="suit-red">♦</span> <span>♣</span>
+          </div>
           <div className="footer-brand">
             WIE | Women in Engineering
           </div>
