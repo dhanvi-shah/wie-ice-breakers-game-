@@ -24,7 +24,7 @@ export default function App() {
       name: "MAD HATTER'S RACE",
       description: "Tap the WIE logo, dodge the wrong icons, and race against the clock to get the highest score.",
       buttonText: "ENTER →",
-      url: "https://maheenmallik0512-ops.github.io/mad-hatters-race/",
+      url: "https://maheenmallik0512-ops.github.io/mad-hatters-race/circuit-sprint%20%281%29.html",
       icon: Clock,
       suitSymbol: "♠",
       suitColor: "suit-dark",
@@ -61,17 +61,8 @@ export default function App() {
       <header className="navbar">
         <div className="navbar-container">
           <div className="nav-logo">
-            <svg viewBox="0 0 100 100" className="nav-icon" width="32" height="32">
-              <circle cx="50" cy="50" r="46" fill="#ffffff" opacity="0.95" />
-              <path d="M50 18 C30 18 24 34 24 44 C24 58 36 68 44 80 L56 80 C64 68 76 58 76 44 C76 34 70 18 50 18 Z" fill="#2e1065" />
-              <circle cx="50" cy="40" r="12" fill="#d97706" />
-            </svg>
+            <img src="/wie-logo.png" alt="WIE Logo" className="nav-wie-logo" />
             <span className="nav-brand-title">IEEE WIE · BPDC</span>
-          </div>
-          <div className="brand-badge">
-            <span className="badge-suit">♠</span>
-            <span className="badge-text">WIE WONDERLAND</span>
-            <span className="badge-suit suit-red">♥</span>
           </div>
         </div>
       </header>
@@ -115,9 +106,9 @@ export default function App() {
             <p className="hero-tagline">Where curiosity leads the way.</p>
             <p className="hero-subtext">Three challenges. Three paths. One adventure.</p>
 
-            <a 
-              href="#games" 
-              onClick={handleEnterWonderland} 
+            <a
+              href="#games"
+              onClick={handleEnterWonderland}
               className="btn-wonderland-cta"
               id="enter-wonderland-cta"
             >
@@ -243,9 +234,9 @@ export default function App() {
                   CARD DRAWN — MAD HATTER'S RACE
                   <span className="drawn-dot"></span>
                 </div>
-                <a 
-                  href="#games" 
-                  onClick={handleEnterWonderland} 
+                <a
+                  href="#games"
+                  onClick={handleEnterWonderland}
                   className="btn-drawn-cta"
                 >
                   DRAW A CARD TO BEGIN
@@ -264,9 +255,6 @@ export default function App() {
           </div>
           <div className="footer-brand">
             WIE | Women in Engineering
-          </div>
-          <div className="footer-subtext">
-            Made for WIE Icebreakers Day 💜
           </div>
         </div>
       </footer>

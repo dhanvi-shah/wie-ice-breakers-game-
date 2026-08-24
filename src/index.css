@@ -104,6 +104,15 @@ body {
   gap: 0.65rem;
 }
 
+.nav-wie-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
 .nav-brand-title {
   font-family: var(--font-title);
   font-size: 0.875rem;
